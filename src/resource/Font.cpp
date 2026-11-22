@@ -1,5 +1,5 @@
 #include "Font.h"
-#include "Logger.h"
+#include "../Logger.h"
 
 bool Font::create(const char* path, float size) {
     if (mpFont) return true;

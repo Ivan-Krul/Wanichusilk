@@ -1,5 +1,5 @@
 #include "SmallAnimation.h"
-#include "Logger.h"
+#include "../Logger.h"
 
 SmallAnimation::SmallAnimation(Animation&& inst, char& is_fail) {
     if ((is_fail = create(std::move(inst)))) return;

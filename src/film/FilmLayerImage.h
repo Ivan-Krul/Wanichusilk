@@ -1,7 +1,7 @@
 #pragma once
 #include "FilmLayerRect.h"
 #include "FilmKeypointLayer.h"
-#include "../ImageManager.h"
+#include "../resource/ImageManager.h"
 
 namespace film {
     class LayerImage;

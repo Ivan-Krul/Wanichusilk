@@ -2,7 +2,7 @@
 #include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_textengine.h>
 
-#include "Locker.h"
+#include "../Locker.h"
 
 enum class ResourceManagerAttribute : short {
     Accesser = 1 << 0,

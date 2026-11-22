@@ -3,7 +3,7 @@
 
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
-#include "Logger.h"
+#include "../Logger.h"
 
 class Image {
 public:

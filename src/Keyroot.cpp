@@ -2,18 +2,18 @@
 
 void Keyroot::provoke(film::Scene& scene, Loader& loader, Vault& vault) {
     Logger log(DEFAULT_LOG_PATH);
-    log.logInfoInto(__FUNCTION__, "Keyroot was provoked");
+    log.logInfoIn(__FUNCTION__, "Keyroot was provoked");
 
     switch(mStemS) {
     case NewScene_NewLoader:
         scene.clear();
-        loader.Clear();
+        loader.Clean();
         break;
     case NewScene_SameLoader:
         scene.clear();
         break;
     case SameScene_NewLoader:
-        loader.Clear();
+        loader.Clean();
         break;
     case SameScene_SameLoader:
         break;

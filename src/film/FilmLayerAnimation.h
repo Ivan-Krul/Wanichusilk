@@ -1,7 +1,7 @@
 #pragma once
 #include "FilmLayerRect.h"
 #include "FilmKeypointLayer.h"
-#include "../AnimationManager.h"
+#include "../resource/AnimationManager.h"
 
 namespace film {
     class LayerAnimation;

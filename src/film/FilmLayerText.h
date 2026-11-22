@@ -1,7 +1,7 @@
 #pragma once
 #include "FilmLayerRect.h"
 #include "FilmKeypointLayer.h"
-#include "../TextManager.h"
+#include "../resource/TextManager.h"
 
 namespace film {
     class LayerText;

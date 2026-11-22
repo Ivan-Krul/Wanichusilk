@@ -1,5 +1,5 @@
 #include "Text.h"
-#include "Logger.h"
+#include "../Logger.h"
 
 Text::Text(Text&& inst) noexcept {
     pEngine = inst.pEngine;

@@ -1,5 +1,5 @@
 #include "Image.h"
-#include "Logger.h"
+#include "../Logger.h"
 
 Image::Image(Image&& img) noexcept {
 	mImage = img.mImage;

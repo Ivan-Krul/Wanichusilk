@@ -3,7 +3,7 @@
 
 #include "IResourceManager.h"
 #include "Font.h"
-#include "Logger.h"
+#include "../Logger.h"
 
 using FontIndex = LockerIndex;
 

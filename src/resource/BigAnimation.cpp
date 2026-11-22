@@ -1,5 +1,5 @@
 #include "BigAnimation.h"
-#include "Logger.h"
+#include "../Logger.h"
 
 BigAnimation::BigAnimation(Animation&& inst, char& is_fail) {
     if ((is_fail = create(std::move(inst)))) return;
