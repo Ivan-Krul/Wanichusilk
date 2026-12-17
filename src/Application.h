@@ -2,12 +2,13 @@
 #include <SDL3/SDL.h>
 
 #include "Window.h"
-#include "ImageManager.h"
-#include "AnimationManager.h"
-#include "FontManager.h"
-#include "TextManager.h"
+#include "resource/ImageManager.h"
+#include "resource/AnimationManager.h"
+#include "resource/FontManager.h"
+#include "resource/TextManager.h"
 #include "Drawer.h"
-#include "FilmScene.h"
+#include "film/FilmScene.h"
+#include "InputControl.h"
 #include "Clock.h"
 #include "define.h"
 #include "Stopwatch.h"
@@ -39,6 +40,8 @@ private:
     Drawer mDrawer;
 
     Loader mLoader;
+
+    InputControl mInput;
 
     FilmScene mScene;
     Clock mClock;

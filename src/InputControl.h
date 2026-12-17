@@ -23,9 +23,9 @@ public:
 
     int Type();
 
-    void Listen();
+    void ListenEvent(SDL_Event event);
 
 private:
-    
-
+    std::vector<SDL_Event> mRecordedInput;
+    // map of events to track it
 };

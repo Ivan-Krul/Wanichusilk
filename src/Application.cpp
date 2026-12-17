@@ -47,9 +47,9 @@ void Application::OnInit() {
     //mLoader.PushLoadInQueue(&textload, &mTextMgr);
     //animload.path = "./res/received_1095637438226501.gif";
     //mLoader.PushLoadInQueue(&animload, &mAnimMgr);
- 
+
     SCOPED_STOPWATCH("load");
- 
+
     auto surf = SDL_GetWindowSurface(mMainWindow.getWindow());
     mDrawer.addColorGroup(SDL_Color{ 255,255,255,255 });
     SDL_Rect rect;
@@ -59,7 +59,7 @@ void Application::OnInit() {
 
     mLoader.Load();
 
-    while (mLoader.IsProgress()) { // async loading
+    while (mLoader.IsProgress() && !mNeedQuit) { // async loading
         SDL_GetWindowSize(mMainWindow.getWindow(), &rect.w, nullptr);
         rect.w *= ((float)mLoader.GetProgress() / (float)mLoader.Size());
         PullEvents();
@@ -69,6 +69,12 @@ void Application::OnInit() {
         SDL_Delay(1);
     }
 
+    if (mNeedQuit) {
+        Logger log(DEFAULT_LOG_PATH);
+        log.logWarn("Quit while loading");
+        return;
+    }
+
     if (mLoader.IsFailed()) {
         Logger log(DEFAULT_LOG_PATH);
         log.logCritical("Resource wasn't loaded properly: %s.", mLoader.GetResourcePath(mLoader.GetFailed()));
@@ -76,12 +82,12 @@ void Application::OnInit() {
         mIsCritical = true;
         return;
     }
-	
-	mLoader.Convert();
-	
-	rect.y = 32;
-	
-	while (mLoader.IsProgress()) { // async loading
+
+    mLoader.Convert();
+
+    rect.y = 32;
+
+    while (mLoader.IsProgress() && !mNeedQuit) { // async loading
         SDL_GetWindowSize(mMainWindow.getWindow(), &rect.w, nullptr);
         rect.w *= ((float)mLoader.GetProgress() / (float)mLoader.Size());
         PullEvents();
@@ -90,10 +96,16 @@ void Application::OnInit() {
         SDL_UpdateWindowSurface(mMainWindow.getWindow());
         SDL_Delay(1);
     }
-	
+
+    if (mNeedQuit) {
+        Logger log(DEFAULT_LOG_PATH);
+        log.logWarn("Quit while preprocessing");
+        return;
+    }
+
     mDrawer.removeColorGroup(0);
     SDL_DestroyWindowSurface(mMainWindow.getWindow());
- 
+
     if (mLoader.Preprocess()) {
         Logger log(DEFAULT_LOG_PATH);
         log.logCritical("Resource wasn't preprocessed properly: %s.", mLoader.GetResourcePath(mLoader.GetFailed()));
@@ -104,10 +116,10 @@ void Application::OnInit() {
 
     ScaleOption so;
     so.p_wind = mMainWindow.getWindow();
- 
+
     assert(!mScene.create(so, &mLoader));
     mScene.setClock(&mClock);
- 
+
     // all keypoints here
     //film::KeypointLayerAddGroup addg;
     //mScene.addKeypoint(addg); // l: 0
@@ -257,16 +269,26 @@ void Application::PullEvents() {
             break;
         case SDL_EVENT_KEY_DOWN:
             mNeedQuit = mEvent.key.key == SDLK_ESCAPE || mNeedQuit;
+
+            if(mEvent.key.key != SDLK_ESCAPE)
+                mInput.ListenEvent(mEvent);
+
             break;
         case SDL_EVENT_KEY_UP:
             if (mEvent.key.key == SDLK_F11) {
                 SDL_SetWindowFullscreen(mMainWindow.getWindow(), mIsFullscreen);
                 mIsFullscreen = !mIsFullscreen;
             }
+            else if (mEvent.key.key != SDLK_ESCAPE)
+                mInput.ListenEvent(mEvent);
 
             break;
         case SDL_EVENT_WINDOW_RESIZED:
             if(mLoader.IsLoaded()) SDL_RenderViewportSet(mMainWindow.getWindowRenderer());
+            break;
+        case SDL_EVENT_WINDOW_MINIMIZE:
+            break;
+        case SDL_EVENT_WINDOW_RESTORED:
             break;
         default:
 
