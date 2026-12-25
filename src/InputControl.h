@@ -1,6 +1,7 @@
 #pragma once
 #include <SDL3/SDL.h>
 
+#include "Clock.h"
 
 // We need to feed keys from main loop, so it's a global class.
 // It needs already prepared mapping.
@@ -16,16 +17,57 @@
 // TODO: Separate loop for events and updates/render twice as slow
 
 // TODO: Invent key and analog input system (including mouse)
+
+//       Input
+//
+// [Keyb] [Mous] [GemP]
+//    \/      \/    \/
+//   [InputNode        ]
+//   [  event?  [enum] ]
+//   [  extract val    ]
+//   [                 ]
+//   [ float[]: inpval ]
+//    \/    /\
+//  [_id_] [_map request (pull input from queue)_]
+//  [Interacter                                  ]
+//  [                                            ]
+//  [   (provoke) \/                             ]
+//  [Keyroot] [Keyroot]
+
+
 class InputControl {
 public:
-    void MapDefaultInput();
-    void MapAliasInput();
+    enum InputDeviceType : short {
+        external = 0, // from external forces relative to the program, ala window actions, commands such as close, and more
+        keyboard,
+        mouse,
+        gamepad,
+        touch,
+        internal // events that were set internally, timers or callbacks
+    };
 
-    int Type();
+    struct InputValue {
+        struct InputID {
+            InputDeviceType device : 3;
+            short inputid : 13;
+        } inpid; // device and additional info (keys for example)
+        short value;
+        short prev_val;
+        short min;
+        short max;
+    };
 
-    void ListenEvent(SDL_Event event);
+    struct InputAlias {
+        size_t alid;
+        std::vector<InputValue::InputID> uni;
+    };
+
+public:
+    void FeedEvent(SDL_Event event);
 
 private:
-    std::vector<SDL_Event> mRecordedInput;
+    std::vector<SDL_Event> maRecordedInput;
+    std::vector<InputValue> maInputValues;
+
     // map of events to track it
 };
