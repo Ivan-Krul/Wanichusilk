@@ -7,6 +7,7 @@
 #include "define.h"
 #include "Clock.h"
 #include "ResizableBitset.h"
+#include "Timerblock.h"
 
 // We need to feed keys from main loop, so it's a global class.
 // It needs already prepared mapping.
@@ -100,12 +101,17 @@ public:
     };
 
 public:
+    inline void SetClock(Clock* const clock) noexcept;
+
     void FeedEvent(SDL_Event event);
     void SetManifestControl(AliasID alias_id, InputAlias inputs);
     
     void RequestLooseAlias(AliasID alias_id);
     
     InputID ConvertToId(SDL_Event event);
+
+    AliasID InsertTimer(TimerStep timer);
+    
 
 private:
     std::unordered_map<AliasID, InputAlias> maMapAliases;
